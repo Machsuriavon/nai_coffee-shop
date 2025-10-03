@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Share {{ item.name }} - Nairobi Coffee Haven{% endblock %}
+
+{% block content %}
+<section class="share-hero">
+    <div class="container">
+        <h1>Share {{ item.name }}</h1>
+        <p>Spread the love for our delicious coffee creations</p>
+    </div>
+</section>
+
+<section class="share-content">
+    <div class="container">
+        <div class="share-card">
+            <div class="share-item-info">
+                <h2>{{ item.name }}</h2>
+                <p class="item-description">{{ item.description }}</p>
+                <p class="item-category">{{ item.category.title() }} Coffee</p>
+                <p class="item-price">KSh {{ item.price }}</p>
+            </div>
+            
+            <div class="share-options">
+                <h3>Share on Social Media</h3>
+                <p class="share-text">{{ share_text }}</p>
+                
+                <div class="share-buttons">
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}&quote={{ share_text|urlencode }}" 
+                       target="_blank" class="share-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        Share on Facebook
+                    </a>
+                    
+                    <a href="https://twitter.com/intent/tweet?text={{ share_text|urlencode }}&url={{ share_url|urlencode }}&hashtags=NairobiCoffee,KenyanCoffee" 
+                       target="_blank" class="share-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                        Tweet This
+                    </a>
+                    
+                    <a href="https://wa.me/?text={{ share_text|urlencode }}%20{{ share_url|urlencode }}" 
+                       target="_blank" class="share-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        Share on WhatsApp
+                    </a>
+                    
+                    <button class="share-btn instagram" onclick="copyToClipboard('{{ share_url }}')">
+                        <i class="fab fa-instagram"></i>
+                        Copy Link for Instagram
+                    </button>
+                    
+                    <a href="mailto:?subject=Check%20this%20coffee%20from%20Nairobi%20Coffee&body={{ share_text|urlencode }}%0A%0A{{ share_url|urlencode }}" 
+                       class="share-btn email">
+                        <i class="fas fa-envelope"></i>
+                        Share via Email
+                    </a>
+                </div>
+                
+                <div class="direct-links">
+                    <h4>Follow us directly:</h4>
+                    <div class="direct-buttons">
+                        <a href="{{ social_media.instagram }}" target="_blank" class="direct-link instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="{{ social_media.facebook }}" target="_blank" class="direct-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="{{ social_media.twitter }}" target="_blank" class="direct-link twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="{{ social_media.tiktok }}" target="_blank" class="direct-link tiktok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

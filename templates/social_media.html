@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Social Media - Nairobi Coffee Haven{% endblock %}
+
+{% block content %}
+<section class="social-hero">
+    <div class="container">
+        <h1>Join Our Coffee Community</h1>
+        <p>Connect with us on social media for the latest updates, offers, and coffee inspiration</p>
+    </div>
+</section>
+
+<section class="social-platforms">
+    <div class="container">
+        <div class="section-header">
+            <h2>Follow Our Journey</h2>
+            <p>Stay updated with our daily coffee adventures</p>
+        </div>
+        
+        <div class="platforms-grid">
+            <div class="platform-card instagram">
+                <div class="platform-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3>Instagram</h3>
+                <p>Daily coffee photos, behind-the-scenes, and customer moments</p>
+                <div class="platform-stats">
+                    <span><strong>15.2K</strong> Followers</span>
+                    <span><strong>324</strong> Posts</span>
+                </div>
+                <a href="{{ social_media.instagram }}" target="_blank" class="btn btn-platform">
+                    <i class="fab fa-instagram"></i>
+                    Follow Us
+                </a>
+            </div>
+
+            <div class="platform-card facebook">
+                <div class="platform-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <h3>Facebook</h3>
+                <p>Events, promotions, and community updates</p>
+                <div class="platform-stats">
+                    <span><strong>8.7K</strong> Likes</span>
+                    <span><strong>156</strong> Events</span>
+                </div>
+                <a href="{{ social_media.facebook }}" target="_blank" class="btn btn-platform">
+                    <i class="fab fa-facebook-f"></i>
+                    Like Our Page
+                </a>
+            </div>
+
+            <div class="platform-card twitter">
+                <div class="platform-icon">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <h3>Twitter</h3>
+                <p>Quick updates, coffee facts, and daily specials</p>
+                <div class="platform-stats">
+                    <span><strong>6.3K</strong> Followers</span>
+                    <span><strong>2.1K</strong> Tweets</span>
+                </div>
+                <a href="{{ social_media.twitter }}" target="_blank" class="btn btn-platform">
+                    <i class="fab fa-twitter"></i>
+                    Follow Us
+                </a>
+            </div>
+
+            <div class="platform-card tiktok">
+                <div class="platform-icon">
+                    <i class="fab fa-tiktok"></i>
+                </div>
+                <h3>TikTok</h3>
+                <p>Fun coffee videos, brewing tutorials, and barista skills</p>
+                <div class="platform-stats">
+                    <span><strong>45.6K</strong> Followers</span>
+                    <span><strong>89</strong> Videos</span>
+                </div>
+                <a href="{{ social_media.tiktok }}" target="_blank" class="btn btn-platform">
+                    <i class="fab fa-tiktok"></i>
+                    Follow Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="social-feeds">
+    <div class="container">
+        <div class="section-header">
+            <h2>Latest From Our Socials</h2>
+            <p>See what's brewing in our coffee community</p>
+        </div>
+        
+        <div class="feeds-container">
+            <div class="feed-nav">
+                <button class="feed-tab active" data-platform="all">All Platforms</button>
+                <button class="feed-tab" data-platform="instagram">Instagram</button>
+                <button class="feed-tab" data-platform="facebook">Facebook</button>
+                <button class="feed-tab" data-platform="twitter">Twitter</button>
+            </div>
+            
+            <div class="feed-content" id="socialFeed">
+                <div class="loading-spinner">
+                    <i class="fas fa-coffee"></i>
+                    <p>Loading social posts...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="social-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Share Your Coffee Moments</h2>
+            <p>Tag us <strong>@nairobigoffee</strong> and use <strong>#NairobiCoffee</strong> to be featured on our social media!</p>
+            <div class="hashtags">
+                <span>#NairobiCoffee</span>
+                <span>#KenyanCoffee</span>
+                <span>#NairobiBrews</span>
+                <span>#CoffeeLoverKE</span>
+            </div>
+            <div class="cta-buttons">
+                <a href="{{ social_media.instagram }}" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-instagram"></i>
+                    Share Your Moment
+                </a>
+                <a href="{{ url_for('menu') }}" class="btn btn-outline">
+                    Explore Our Menu
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

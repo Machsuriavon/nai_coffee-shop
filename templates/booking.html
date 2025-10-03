@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Book a Table - Nairobi Coffee Haven{% endblock %}
+
+{% block content %}
+<section class="booking-hero">
+    <div class="container">
+        <h1>Book Your Table</h1>
+        <p>Reserve your spot at Nairobi's favorite coffee destination</p>
+    </div>
+</section>
+
+<section class="booking-form-section">
+    <div class="container">
+        <div class="booking-form-container">
+            <form method="POST" class="booking-form" id="bookingForm">
+                {{ form.hidden_tag() }}
+                
+                <div class="form-group">
+                    {{ form.name.label }}
+                    {{ form.name(class="form-control", placeholder="Your full name") }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        {{ form.email.label }}
+                        {{ form.email(class="form-control", placeholder="your.email@example.com") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.phone.label }}
+                        {{ form.phone(class="form-control", placeholder="+254 700 123 456") }}
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        {{ form.date.label }}
+                        {{ form.date(class="form-control", type="date") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.time.label }}
+                        {{ form.time(class="form-control") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.guests.label }}
+                        {{ form.guests(class="form-control", placeholder="Number of guests") }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ form.message.label }}
+                    {{ form.message(class="form-control", rows="4", placeholder="Any special requests or requirements...") }}
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Book Table</button>
+            </form>
+            
+            <div class="booking-info">
+                <h3>Reservation Details</h3>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Opening Hours</h4>
+                        <p>Monday - Friday: 7:00 AM - 9:00 PM</p>
+                        <p>Saturday - Sunday: 8:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h4>Group Bookings</h4>
+                        <p>For groups larger than 8 people, please call us directly to make arrangements.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Need Help?</h4>
+                        <p>Call us at +254 700 123 456 for immediate assistance with your reservation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

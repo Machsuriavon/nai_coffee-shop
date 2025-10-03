@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Menu - Nairobi Coffee Haven{% endblock %}
+
+{% block content %}
+<section class="menu-hero">
+    <div class="container">
+        <h1>Our Coffee Menu</h1>
+        <p>Discover the rich flavors of Kenya's finest coffee beans</p>
+    </div>
+</section>
+
+<section class="menu-categories">
+    <div class="container">
+        {% for category, items in menu.items() %}
+        <div class="menu-category">
+            <h2 class="category-title">{{ category.title() }} Coffee</h2>
+            <div class="menu-items-grid">
+                {% for item in items %}
+                <div class="menu-item-card">
+                    <div class="menu-item-info">
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.description }}</p>
+                        <span class="item-price">KSh {{ item.price }}</span>
+                    </div>
+                    <div class="menu-item-share">
+                        <a href="{{ url_for('share_menu_item', item_id=item.name.lower().replace(' ', '-')) }}" 
+                           class="share-toggle" title="Share this item">
+                            <i class="fas fa-share-alt"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="additional-menu">
+    <div class="container">
+        <div class="section-header">
+            <h2>Also Available</h2>
+        </div>
+        <div class="additional-grid">
+            <div class="additional-category">
+                <h3>Tea & Infusions</h3>
+                <ul>
+                    <li>English Breakfast Tea <span>KSh 180</span></li>
+                    <li>Earl Grey <span>KSh 180</span></li>
+                    <li>Chamomile Herbal <span>KSh 160</span></li>
+                    <li>Green Tea <span>KSh 180</span></li>
+                </ul>
+            </div>
+            <div class="additional-category">
+                <h3>Pastries & Snacks</h3>
+                <ul>
+                    <li>Croissant <span>KSh 220</span></li>
+                    <li>Chocolate Muffin <span>KSh 200</span></li>
+                    <li>Banana Bread <span>KSh 180</span></li>
+                    <li>Cookies (2pcs) <span>KSh 150</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

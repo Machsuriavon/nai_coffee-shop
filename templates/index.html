@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Experience Nairobi's Finest Coffee</h1>
+        <p>Handcrafted brews from the heart of Kenya's coffee region. Every cup tells a story of rich heritage and perfect roasting.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('menu') }}" class="btn btn-primary">View Menu</a>
+            <a href="{{ url_for('booking') }}" class="btn btn-secondary">Book a Table</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose Nairobi Coffee?</h2>
+            <p>We're committed to delivering an exceptional coffee experience</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-seedling"></i>
+                <h3>Premium Kenyan Beans</h3>
+                <p>Directly sourced from local farms in the Kenyan highlands for the freshest taste.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mortar-pestle"></i>
+                <h3>Artisan Roasting</h3>
+                <p>Small-batch roasted to perfection, bringing out unique flavor profiles in every bean.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-heart"></i>
+                <h3>Sustainable Practice</h3>
+                <p>Ethically sourced and environmentally conscious in everything we do.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Menu Preview -->
+<section class="menu-preview">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Signature Brews</h2>
+            <p>A taste of our most popular creations</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-item-content">
+                    <h3>Kenyan AA Special</h3>
+                    <p>Premium local beans from the slopes of Mt. Kenya</p>
+                    <span class="price">KSh 350</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-content">
+                    <h3>Nairobi Cold Brew</h3>
+                    <p>Slow-steeped for 18 hours for smooth, rich flavor</p>
+                    <span class="price">KSh 280</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-content">
+                    <h3>Masala Chai Latte</h3>
+                    <p>Traditional spices with creamy steamed milk</p>
+                    <span class="price">KSh 250</span>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <a href="{{ url_for('menu') }}" class="btn btn-outline">View Full Menu</a>
+        </div>
+    </div>
+</section>
+
+<!-- Location Section -->
+<section class="location">
+    <div class="container">
+        <div class="location-content">
+            <div class="location-info">
+                <h2>Visit Our Coffee Haven</h2>
+                <p>Located in the vibrant heart of Westlands, Nairobi. The perfect spot for meetings, work, or relaxation.</p>
+                <div class="location-details">
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> Westlands Mall, Nairobi</p>
+                    <p><i class="fas fa-clock"></i> <strong>Hours:</strong> Mon-Fri: 7AM-9PM, Sat-Sun: 8AM-10PM</p>
+                    <p><i class="fas fa-phone"></i> <strong>Phone:</strong> ‪+254 700 123 456‬</p>
+                </div>
+                <a href="{{ url_for('booking') }}" class="btn btn-primary">Reserve Your Table</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
